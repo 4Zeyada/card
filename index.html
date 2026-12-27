@@ -184,57 +184,10 @@
       </a>
     </li>
     <li>
-      <button class="btn" type="button" id="instapay" data-copy="mohamad-zeyada@instapay" aria-describedby="copy-status">
+      <a class="btn" href="mailto:mhmd.zyada.mz@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.4" width="16.8" height="13.2" rx="2.2"/><path d="m4.2 7.2 7.8 5.4 7.8-5.4"/></svg><span class="label">البريد الإلكتروني<span class="sub">mhmd.zyada.mz@gmail.com</span></span></a></li><li><a class="btn" href="https://ipn.eg/S/mohamad-zeyada/instapay/81s4jx" target="_blank" rel="noopener" aria-label="فتح إنستاباي">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 20 12l-8 8.4L4 12Z"/><path d="M12 8.4v7.2"/></svg>
         <span class="label">إنستاباي<span class="sub">mohamad-zeyada@instapay</span></span>
-      </button>
+      </a>
     </li>
-  </ul>
-
-  <p class="status" id="copy-status" role="status" aria-live="polite"></p>
-
-  <footer>
-    <a class="mail" href="mailto:mhmd.zyada.mz@gmail.com">mhmd.zyada.mz@gmail.com</a>
-  </footer>
-</main>
-<script>
-  (function () {
-    var btn = document.getElementById('instapay');
-    var status = document.getElementById('copy-status');
-    var timer;
-    function say(text) {
-      status.textContent = text;
-      clearTimeout(timer);
-      timer = setTimeout(function () { status.textContent = ''; }, 3000);
-    }
-    function legacyCopy(text) {
-      var field = document.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.top = '-1000px';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      field.setSelectionRange(0, text.length);
-      var done = false;
-      try { done = document.execCommand('copy'); } catch (e) { done = false; }
-      document.body.removeChild(field);
-      return done;
-    }
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          say('تم نسخ عنوان إنستاباي');
-        }, function () {
-          say(legacyCopy(text) ? 'تم نسخ عنوان إنستاباي' : 'العنوان: ' + text);
-        });
-      } else {
-        say(legacyCopy(text) ? 'تم نسخ عنوان إنستاباي' : 'العنوان: ' + text);
-      }
-    });
-  })();
-</script>
-</body>
+  </ul>  </main></body>
 </html>
